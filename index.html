@@ -15,34 +15,54 @@
 </head>
 
 <body>
-
+    <!-- navbar start -->
     <nav class="navbar">
         <a href="#" class="navbar-logo">Roti<span>juara</span>.</a>
-        
+
         <div class="navbar-nav">
             <a href="#">Home</a>
             <a href="#about">Tentang Kami</a>
             <a href="#menu">Menu</a>
+            <a href="#products">Produk</a>
             <a href="#contact">Kontak</a>
         </div>
-        
+
         <div class="navbar-extra">
-            <a href="#" id="search"><i data-feather="search"></i></a>
-            <a href="#" id="shopping-cart"><i data-feather="shopping-cart"></i></a>
+            <a href="#" id="search-button"><i data-feather="search"></i></a>
+            <a href="#" id="shopping-cart-button"><i data-feather="shopping-cart"></i></a>
             <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
         </div>
+
+        <!-- search form start -->
+        <div class="search-form">
+            <input type="search" id="search-box" placeholder="Mau cari apa?">
+            <label for="search-box"><i data-feather="search"></i></label>
+        </div>
+        <!-- search form end -->
+
+        <!-- shopping cart start -->
+        <div class="shopping-cart">
+            <div class="cart-item">
+                <div class="item-detail">
+                    <h3>Keranjang Anda Masih Kosong Nih 😊</h3>
+                </div>
+            </div>
+            <div class="total">
+                <p>Total: <span>IDR 0K</span></p>
+                <a href="#" class="checkout-btn">Checkout</a>
+            </div>
+        </div>
+        <!-- shopping cart end -->
     </nav>
+    <!-- navbar end -->
 
     <!-- hero section start -->
     <section class="hero" id="home">
         <main class="content">
             <h1>Nikmati Kelezatan Di Setiap Gigitan<span> Roti</span></h1>
             <p>Roti berkualitas tinggi dengan harga terjangkau</p>
-            <a href="#" class="cta">Beli Sekarang</a>
         </main>
     </section>
-    
-     
     <!-- hero section end -->
 
     <!-- about section start -->
@@ -55,91 +75,148 @@
             </div>
             <div class="content">
                 <h3>Kenapa memilih roti kami?</h3>
-                <p>Roti Juara menyajikan roti berkualitas tinggi dengan bahan-bahan pilihan dan proses pembuatan yang higienis.</p>
-                <p>Kami berkomitmen untuk selalu memberikan pengalaman terbaik dalam menikmati roti dengan harga yang terjangkau.</p>
+                <p>Roti Juara menyajikan roti berkualitas tinggi dengan bahan-bahan pilihan dan proses pembuatan yang higienis. Setiap roti kami dibuat dengan penuh cinta dan dedikasi oleh para ahli roti berpengalaman, menggunakan resep tradisional yang telah disempurnakan selama bertahun-tahun.</p>
+                <p>Kami berkomitmen untuk selalu memberikan pengalaman terbaik dalam menikmati roti dengan harga yang terjangkau. Kepuasan pelanggan adalah prioritas utama kami, dan kami terus berinovasi untuk menghadirkan variasi roti yang lezat dan berkualitas untuk memenuhi selera semua pelanggan setia kami.</p>
             </div>
         </div>
     </section>
     <!-- about section end -->
 
+    <!-- menu section start -->
+    <section class="menu" id="menu">
+        <h2><span>Menu</span> Kami</h2>
+        <p>Pilihan roti segar dengan berbagai varian rasa</p>
 
-<!-- menu section start -->
-<section class="menu" id="menu">
-    <h2><span>Menu</span> Kami</h2>
-    <p>Pilihan roti segar dengan berbagai varian rasa</p>
-
-    <div class="row">
-        <div class="menu-card">
-            <img src="img/menu/1.jpg" alt="Brownies" class="menu-card-img">
-            <h3 class="menu-card-title">- Brownies -</h3>
-            <p class="menu-card-price">IDR 15K</p>
-        </div>
-        <div class="menu-card">
-            <img src="img/menu/2.jpg" alt="Roti Keju" class="menu-card-img">
-            <h3 class="menu-card-title">- Roti Keju -</h3>
-            <p class="menu-card-price">IDR 15K</p>
-        </div>
-        <div class="menu-card">
-            <img src="img/menu/3.jpg" alt="Roti Srikaya" class="menu-card-img">
-            <h3 class="menu-card-title">- Roti Srikaya -</h3>
-            <p class="menu-card-price">IDR 12K</p>
-        </div>
-        <div class="menu-card">
-            <img src="img/menu/4.jpg" alt="Roti Susu" class="menu-card-img">
-            <h3 class="menu-card-title">- Roti Susu -</h3>
-            <p class="menu-card-price">IDR 12K</p>
-        </div>
-    </div>
-</section>
-
-<!-- menu section end -->
-
-
-<!-- Contact section start -->
-<section class="contact" id="contact">
-    <h2><span>Kontak</span> Kami</h2>
-    <p>Hubungi kami untuk pesanan dan informasi</p>
-
-    <div class="row">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2834792586853!2d106.82704857575683!3d-6.175392093774429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sen!2sid!4v1709257273651!5m2!1sen!2sid" 
-        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map"></iframe>
-
-        <form action="">
-            <div class="input-group">
-                <i data-feather="user"></i>
-                <input type="text" placeholder="nama">
+        <div class="row">
+            <div class="menu-card">
+                <img src="img/menu/1.jpg" alt="Brownies" class="menu-card-img">
+                <h3 class="menu-card-title">- Brownies -</h3>
+                <p class="menu-card-price">IDR 15K</p>
+                <a href="#" class="add-to-cart" data-name="Brownies" data-price="15000" data-img="img/menu/1.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
             </div>
-            <div class="input-group">
-                <i data-feather="mail"></i>
-                <input type="email" placeholder="email">
+            <div class="menu-card">
+                <img src="img/menu/2.jpg" alt="Roti Keju" class="menu-card-img">
+                <h3 class="menu-card-title">- Roti Keju -</h3>
+                <p class="menu-card-price">IDR 15K</p>
+                <a href="#" class="add-to-cart" data-name="Roti Keju" data-price="15000" data-img="img/menu/2.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
             </div>
-            <div class="input-group">
-                <i data-feather="phone"></i>
-                <input type="text" placeholder="no hp">
+            <div class="menu-card">
+                <img src="img/menu/3.jpg" alt="Roti Srikaya" class="menu-card-img">
+                <h3 class="menu-card-title">- Roti Srikaya -</h3>
+                <p class="menu-card-price">IDR 12K</p>
+                <a href="#" class="add-to-cart" data-name="Roti Srikaya" data-price="12000" data-img="img/menu/3.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
             </div>
-            <div class="input-group">
-                <i data-feather="message-square"></i>
-                <input cols="30" rows="5" placeholder="pesan"></input>
+            <div class="menu-card">
+                <img src="img/menu/4.jpg" alt="Roti Susu" class="menu-card-img">
+                <h3 class="menu-card-title">- Roti Susu -</h3>
+                <p class="menu-card-price">IDR 12K</p>
+                <a href="#" class="add-to-cart" data-name="Roti Susu" data-price="12000" data-img="img/menu/4.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
             </div>
-            <button type="button" class="btn" onclick="sendToWhatsApp()">Kirim via WhatsApp</button>
-            <script>
-                function sendToWhatsApp() {
-                    var nama = document.querySelector('input[placeholder="nama"]').value;
-                    var email = document.querySelector('input[placeholder="email"]').value;
-                    var phone = document.querySelector('input[placeholder="no hp"]').value;
-                    var pesan = document.querySelector('input[placeholder="pesan"]').value;
-                    
-                    var message = "Nama: " + nama + "\nEmail: " + email + "\nNo HP: " + phone + "\nPesan: " + pesan;
-                    var whatsappUrl = "https://wa.me/6281389876383?text=" + encodeURIComponent(message);
-                    window.open(whatsappUrl, '_blank');
-                }
-            </script>
-        </form>
-    </div>
-</section>
+        </div>
+    </section>
+    <!-- menu section end -->
 
-<!-- Contact section end -->
+    <!-- Products section start -->
+    <section class="products" id="products">
+        <h2><span>Produk</span> Unggulan</h2>
+        <p>Temukan produk roti terbaik pilihan pelanggan kami</p>
+        <div class="row">
+            <div class="product-card">
+                <div class="product-icons">
+                    <a href="#" class="add-to-cart" data-name="Brownies Premium" data-price="30000" data-img="img/products/1.jpg"><i data-feather="shopping-cart"></i></a>
+                    <a href="#" class="item-detail-btn" data-id="1"><i data-feather="eye"></i></a>
+                </div>
+                <div class="product-image">
+                    <img src="img/products/1.jpg" alt="Brownies Premium">
+                </div>
+                <div class="product-content">
+                    <h3>Brownies Premium</h3>
+                    <div class="product-stars">
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                    </div>
+                    <div class="product-price">IDR 30K <span>IDR 55K</span></div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-icons">
+                    <a href="#" class="add-to-cart" data-name="Roti Keju Spesial" data-price="35000" data-img="img/products/2.jpg"><i data-feather="shopping-cart"></i></a>
+                    <a href="#" class="item-detail-btn" data-id="2"><i data-feather="eye"></i></a>
+                </div>
+                <div class="product-image">
+                    <img src="img/products/2.jpg" alt="Roti Keju Spesial">
+                </div>
+                <div class="product-content">
+                    <h3>Roti Keju Spesial</h3>
+                    <div class="product-stars">
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                    </div>
+                    <div class="product-price">IDR 35K <span>IDR 60K</span></div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-icons">
+                    <a href="#" class="add-to-cart" data-name="Roti Coklat Lumer" data-price="32000" data-img="img/products/3.jpg"><i data-feather="shopping-cart"></i></a>
+                    <a href="#" class="item-detail-btn" data-id="3"><i data-feather="eye"></i></a>
+                </div>
+                <div class="product-image">
+                    <img src="img/products/3.jpg" alt="Roti Coklat Lumer">
+                </div>
+                <div class="product-content">
+                    <h3>Roti Coklat Lumer</h3>
+                    <div class="product-stars">
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                    </div>
+                    <div class="product-price">IDR 32K <span>IDR 58K</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Products section end -->
 
+    <!-- Contact section start -->
+    <section class="contact" id="contact">
+        <h2><span>Kontak</span> Kami</h2>
+        <p>Hubungi kami untuk pesanan dan informasi</p>
+
+        <div class="row">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2834792586853!2d106.82704857575683!3d-6.175392093774429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sen!2sid!4v1709257273651!5m2!1sen!2sid" 
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map">
+            </iframe>
+
+            <form action="">
+                <div class="input-group">
+                    <i data-feather="user"></i>
+                    <input type="text" placeholder="nama" id="contact-name" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="mail"></i>
+                    <input type="email" placeholder="email" id="contact-email" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="phone"></i>
+                    <input type="tel" placeholder="no hp" id="contact-phone" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="message-square"></i>
+                    <textarea placeholder="pesan" id="contact-message" required></textarea>
+                </div>
+                <button type="button" class="btn" id="whatsapp-button">Kirim via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+    <!-- Contact section end -->
 
     <!-- footer section start -->
     <footer>
@@ -153,6 +230,7 @@
             <a href="#home">Home</a>
             <a href="#about">Tentang Kami</a>
             <a href="#menu">Menu</a>
+            <a href="#products">Produk</a>
             <a href="#contact">Kontak</a>
         </div>
 
@@ -160,12 +238,36 @@
             <p>Created by <a href="">Henri Ardianto</a> | &copy; 2025.</p>
         </div>
     </footer>
-    <!-- footer section end --></div>
+    <!-- footer section end -->
+
+    <!-- Modal Box Item Detail Start -->
+    <div class="modal" id="item-detail-modal">
+        <div class="modal-container">
+            <a href="#" class="close-icon"><i data-feather="x"></i></a>
+            <div class="modal-content">
+                <img src="img/products/1.jpg" alt="Product Detail" id="modal-image">
+                <div class="product-content">
+                    <h3 id="modal-title">Product Name</h3>
+                    <div class="product-stars">
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                        <i data-feather="star" class="star-full"></i>
+                    </div>
+                    <p id="modal-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque veniam id, temporibus, non modi et nisi quam quasi ex quod similique asperiores dolores ratione saepe?</p>
+                    <div class="product-price" id="modal-price">IDR 30K <span>IDR 55K</span></div>
+                    <a href="#" class="add-to-cart" id="modal-add-to-cart"><i data-feather="shopping-cart"></i><span>Tambahkan ke Keranjang</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Box Item Detail End -->
+
     <!-- feather icon -->
     <script>
-        feather.replace()
+        feather.replace();
     </script>
-
 
     <!-- My Javascript -->
     <script src="js/script.js"></script>
