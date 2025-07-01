@@ -12,11 +12,18 @@
     <script src="https://unpkg.com/feather-icons"></script>
 
     <link rel="stylesheet" href="css/style.css">
+    <!-- AlpineJS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- app.js -->
+    <script src="src/app.js" async></script>
+     <!-- Midtrans -->
+    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js"
+    data-client-key="Mid-client-4pCsAcieFKU5g4Pj"></script>
 </head>
 
 <body>
     <!-- navbar start -->
-    <nav class="navbar">
+    <nav class="navbar" x-data>
         <a href="#" class="navbar-logo">Roti<span>juara</span>.</a>
 
         <div class="navbar-nav">
@@ -29,7 +36,9 @@
 
         <div class="navbar-extra">
             <a href="#" id="search-button"><i data-feather="search"></i></a>
-            <a href="#" id="shopping-cart-button"><i data-feather="shopping-cart"></i></a>
+            <a href="#" id="shopping-cart-button">
+                <i data-feather="shopping-cart"></i>
+                <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span></a>
             <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
         </div>
 
@@ -42,14 +51,45 @@
 
         <!-- shopping cart start -->
         <div class="shopping-cart">
+            <template x-for="(item, index) in $store.cart.items" :key="index">
             <div class="cart-item">
-                <div class="item-detail">
-                    <h3>Keranjang Anda Masih Kosong Nih 😊</h3>
+                <img :src="'img/products/' + item.img" :alt="item.name">
+                    <div class="item-detail">
+                    <h3 x-text="item.name"></h3>
+                        <div class="item-price">
+                            <span x-text="rupiah(item.price)"></span> &times;
+                            <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
+                            <span x-text="item.quantity"></span>
+                            <button id="add" @click="$store.cart.add(item)">&plus;</button> &equals;
+                            <span x-text="rupiah(item.price * item.quantity)"></span>
+                        </div>
                 </div>
             </div>
-            <div class="total">
-                <p>Total: <span>IDR 0K</span></p>
-                <a href="#" class="checkout-btn">Checkout</a>
+            </template>
+            <h4 x-show="!$store.cart.items.length" style="margin-top: 5rem;">Cart Is Empty</h4>
+            <h4 x-show="$store.cart.items.length">Total : <span x-text="rupiah($store.cart.total)"></span></h4>
+            <div class="form-container">
+                <form action="" id="checkoutForm" x-show="$store.cart.items.length">
+                    <input type="hidden" name="items" x-model="JSON.stringify($store.cart.items)">
+                    <input type="hidden" name="total" x-model="$store.cart.total">
+                    
+                    <h5>Customer Detail</h5>
+
+                    <label for="name">
+                        <span>Name</span>
+                        <input type="text" name="name" id="name">
+                    </label>
+                    <label for="email">
+                        <span>Email</span>
+                        <input type="email" name="email" id="email">
+                    </label>
+                    <label for="phone">
+                        <span>Phone</span>
+                        <input type="number" name="phone" id="phone" autocomplete="off">
+                    </label>
+                    <button class="checkout-button disabled" type="submit" id="checkout-button" 
+                    value="checkout">Checkout</button>
+                </form>
             </div>
         </div>
         <!-- shopping cart end -->
@@ -89,98 +129,138 @@
 
         <div class="row">
             <div class="menu-card">
-                <img src="img/menu/1.jpg" alt="Brownies" class="menu-card-img">
-                <h3 class="menu-card-title">- Brownies -</h3>
+                <img src="img/menu/1.jpg" alt="Brownies Lumer" class="menu-card-img">
+                <h3 class="menu-card-title">- Brownies Lumer -</h3>
                 <p class="menu-card-price">IDR 15K</p>
-                <a href="#" class="add-to-cart" data-name="Brownies" data-price="15000" data-img="img/menu/1.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
             </div>
             <div class="menu-card">
-                <img src="img/menu/2.jpg" alt="Roti Keju" class="menu-card-img">
-                <h3 class="menu-card-title">- Roti Keju -</h3>
-                <p class="menu-card-price">IDR 15K</p>
-                <a href="#" class="add-to-cart" data-name="Roti Keju" data-price="15000" data-img="img/menu/2.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
+                <img src="img/menu/2.jpg" alt="Bolu Pandan" class="menu-card-img">
+                <h3 class="menu-card-title">- Bolu Pandan -</h3>
+                <p class="menu-card-price">IDR 16K</p>
             </div>
             <div class="menu-card">
-                <img src="img/menu/3.jpg" alt="Roti Srikaya" class="menu-card-img">
-                <h3 class="menu-card-title">- Roti Srikaya -</h3>
-                <p class="menu-card-price">IDR 12K</p>
-                <a href="#" class="add-to-cart" data-name="Roti Srikaya" data-price="12000" data-img="img/menu/3.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
+                <img src="img/menu/3.jpg" alt="Cup Cake" class="menu-card-img">
+                <h3 class="menu-card-title">- Cup Cake -</h3>
+                <p class="menu-card-price">IDR 17K</p>
             </div>
             <div class="menu-card">
-                <img src="img/menu/4.jpg" alt="Roti Susu" class="menu-card-img">
-                <h3 class="menu-card-title">- Roti Susu -</h3>
-                <p class="menu-card-price">IDR 12K</p>
-                <a href="#" class="add-to-cart" data-name="Roti Susu" data-price="12000" data-img="img/menu/4.jpg"><i data-feather="shopping-cart"></i> Tambahkan</a>
+                <img src="img/menu/4.jpg" alt="Croisant" class="menu-card-img">
+                <h3 class="menu-card-title">- Croisant -</h3>
+                <p class="menu-card-price">IDR 18K</p>
             </div>
         </div>
     </section>
     <!-- menu section end -->
 
     <!-- Products section start -->
-    <section class="products" id="products">
+    <section class="products" id="products" x-data="products">
         <h2><span>Produk</span> Unggulan</h2>
         <p>Temukan produk roti terbaik pilihan pelanggan kami</p>
         <div class="row">
+        <template x-for="item in items" :key="item.id">
             <div class="product-card">
                 <div class="product-icons">
-                    <a href="#" class="add-to-cart" data-name="Brownies Premium" data-price="30000" data-img="img/products/1.jpg"><i data-feather="shopping-cart"></i></a>
-                    <a href="#" class="item-detail-btn" data-id="1"><i data-feather="eye"></i></a>
+                    <a href="#" @click.prevent="$store.cart.add(item)"
+                        :data-name="item.name" 
+                        :data-price="item.price" 
+                        :data-img="'img/products/' + item.img">
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#shopping-cart" />
+                        </svg>
+                    </a>
+                    <a href="#" class="item-detail-btn" 
+                        :data-name="item.name"
+                        :data-description="item.description"
+                        :data-price="item.price"
+                        :data-old-price="item.oldPrice"
+                        :data-img="'img/products/' + item.img">
+                         <svg
+                        width="24"
+                        height="24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#eye" />
+                        </svg>
+                    </a>
                 </div>
                 <div class="product-image">
-                    <img src="img/products/1.jpg" alt="Brownies Premium">
+                    <img :src="'img/products/' + item.img" :alt="item.name">
                 </div>
                 <div class="product-content">
-                    <h3>Brownies Premium</h3>
+                    <h3 x-text="item.name"></h3>
                     <div class="product-stars">
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#star" />
+                        </svg>
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#star" />
+                        </svg>
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#star" />
+                        </svg>
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#star" />
+                        </svg>
+                        <svg
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <use href="img/feather-sprite.svg#star" />
+                        </svg>
                     </div>
-                    <div class="product-price">IDR 30K <span>IDR 55K</span></div>
+                    <div class="product-price"><span x-text="rupiah(item.price)"></span></div>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-icons">
-                    <a href="#" class="add-to-cart" data-name="Roti Keju Spesial" data-price="35000" data-img="img/products/2.jpg"><i data-feather="shopping-cart"></i></a>
-                    <a href="#" class="item-detail-btn" data-id="2"><i data-feather="eye"></i></a>
-                </div>
-                <div class="product-image">
-                    <img src="img/products/2.jpg" alt="Roti Keju Spesial">
-                </div>
-                <div class="product-content">
-                    <h3>Roti Keju Spesial</h3>
-                    <div class="product-stars">
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                    </div>
-                    <div class="product-price">IDR 35K <span>IDR 60K</span></div>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-icons">
-                    <a href="#" class="add-to-cart" data-name="Roti Coklat Lumer" data-price="32000" data-img="img/products/3.jpg"><i data-feather="shopping-cart"></i></a>
-                    <a href="#" class="item-detail-btn" data-id="3"><i data-feather="eye"></i></a>
-                </div>
-                <div class="product-image">
-                    <img src="img/products/3.jpg" alt="Roti Coklat Lumer">
-                </div>
-                <div class="product-content">
-                    <h3>Roti Coklat Lumer</h3>
-                    <div class="product-stars">
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                        <i data-feather="star" class="star-full"></i>
-                    </div>
-                    <div class="product-price">IDR 32K <span>IDR 58K</span></div>
-                </div>
-            </div>
+        </template>
         </div>
     </section>
     <!-- Products section end -->
@@ -235,7 +315,7 @@
         </div>
 
         <div class="credit">
-            <p>Created by <a href="">Henri Ardianto</a> | &copy; 2025.</p>
+            <p>Created by <a href="">Henri Ardianto</a> | © 2025.</p>
         </div>
     </footer>
     <!-- footer section end -->
@@ -255,9 +335,9 @@
                         <i data-feather="star" class="star-full"></i>
                         <i data-feather="star" class="star-full"></i>
                     </div>
-                    <p id="modal-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque veniam id, temporibus, non modi et nisi quam quasi ex quod similique asperiores dolores ratione saepe?</p>
+                    <p id="modal-description">Deskripsi produk di sini...</p>
                     <div class="product-price" id="modal-price">IDR 30K <span>IDR 55K</span></div>
-                    <a href="#" class="add-to-cart" id="modal-add-to-cart"><i data-feather="shopping-cart"></i><span>Tambahkan ke Keranjang</span></a>
+                    <a href="#" class="add-to-cart" id="modal-add-to-cart" data-name="" data-price="" data-img=""><i data-feather="shopping-cart"></i><span>Tambahkan ke Keranjang</span></a>
                 </div>
             </div>
         </div>

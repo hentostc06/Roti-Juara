@@ -21,182 +21,194 @@ document.querySelector('#shopping-cart-button').onclick = (e) => {
     e.preventDefault();
 };
 
-// Modal Box
-const itemDetailModal = document.querySelector('#item-detail-modal');
-const itemDetailButtons = document.querySelectorAll('.item-detail-btn');
-const closeIcon = document.querySelector('.close-icon');
+// --- Event Delegation untuk Tombol Dinamis ---
+document.addEventListener('click', function (e) {
+    const target = e.target;
 
-// Product data
-const products = {
-    1: {
-        name: "Brownies Premium",
-        price: "IDR 30K",
-        oldPrice: "IDR 55K",
-        image: "img/products/1.jpg",
-        description: "Brownies premium dengan coklat belgia asli, tekstur lembut dan rasa yang kaya. Dibuat dengan bahan-bahan pilihan tanpa pengawet."
-    },
-    2: {
-        name: "Roti Keju Spesial",
-        price: "IDR 35K",
-        oldPrice: "IDR 60K",
-        image: "img/products/2.jpg",
-        description: "Roti dengan taburan keju cheddar premium yang melimpah. Setiap gigitan memberikan sensasi gurih yang sempurna."
-    },
-    3: {
-        name: "Roti Coklat Lumer",
-        price: "IDR 32K",
-        oldPrice: "IDR 58K",
-        image: "img/products/3.jpg",
-        description: "Roti dengan isian coklat yang lumer ketika dipanaskan. Cocok untuk dinikmati saat hangat dengan segelas susu."
-    }
-};
-
-// Show modal when item detail button clicked
-itemDetailButtons.forEach(btn => {
-    btn.onclick = (e) => {
-        const productId = btn.getAttribute('data-id');
-        const product = products[productId];
-        
-        document.querySelector('#modal-title').textContent = product.name;
-        document.querySelector('#modal-image').src = product.image;
-        document.querySelector('#modal-description').textContent = product.description;
-        document.querySelector('#modal-price').innerHTML = `${product.price} <span>${product.oldPrice}</span>`;
-        document.querySelector('#modal-add-to-cart').setAttribute('data-name', product.name);
-        document.querySelector('#modal-add-to-cart').setAttribute('data-price', product.price.replace(/\D/g, ''));
-        document.querySelector('#modal-add-to-cart').setAttribute('data-img', product.image);
-        
-        itemDetailModal.style.display = 'flex';
+    // Logika untuk tombol "Add to Cart"
+    if (target.closest('.add-to-cart')) {
         e.preventDefault();
-    };
+        const button = target.closest('.add-to-cart');
+        addToCart(button);
+        // Tampilkan keranjang setelah menambahkan item
+        shoppingCart.classList.add('active');
+    }
+
+    // Logika untuk tombol "Item Detail" (ikon mata)
+    if (target.closest('.item-detail-btn')) {
+        e.preventDefault();
+        const button = target.closest('.item-detail-btn');
+        showModal(button);
+    }
 });
 
-// Close modal
+
+// --- MODAL BOX ---
+const itemDetailModal = document.querySelector('#item-detail-modal');
+const closeIcon = document.querySelector('.close-icon');
+
+function showModal(button) {
+    // Ambil semua data dari atribut 'data-*' pada tombol yang diklik
+    const name = button.dataset.name;
+    const description = button.dataset.description;
+    const price = parseInt(button.dataset.price);
+    const oldPrice = parseInt(button.dataset.oldprice);
+    const img = button.dataset.img;
+
+    // Isi konten modal dengan data yang didapat
+    itemDetailModal.querySelector('#modal-title').textContent = name;
+    itemDetailModal.querySelector('#modal-description').textContent = description;
+    itemDetailModal.querySelector('#modal-price').innerHTML = `IDR ${price.toLocaleString('id-ID')} <span>IDR ${oldPrice.toLocaleString('id-ID')}</span>`;
+    itemDetailModal.querySelector('#modal-image').src = img;
+    
+    // Atur juga data untuk tombol "add to cart" di dalam modal
+    const modalAddToCartBtn = itemDetailModal.querySelector('#modal-add-to-cart');
+    modalAddToCartBtn.setAttribute('data-name', name);
+    modalAddToCartBtn.setAttribute('data-price', price);
+    modalAddToCartBtn.setAttribute('data-img', img);
+
+    // Tampilkan modal
+    itemDetailModal.style.display = 'flex';
+}
+
+// Logika menutup modal
 closeIcon.onclick = (e) => {
     itemDetailModal.style.display = 'none';
     e.preventDefault();
 };
-
-// Close modal when clicking outside
 window.onclick = (e) => {
     if (e.target === itemDetailModal) {
         itemDetailModal.style.display = 'none';
     }
 };
 
-// Add to cart functionality
-const addToCartButtons = document.querySelectorAll('.add-to-cart');
-const cartItemsContainer = document.querySelector('.shopping-cart');
-const totalElement = document.querySelector('.total span');
 
-let cart = [];
-let total = 0;
 
-addToCartButtons.forEach(button => {
-    button.onclick = (e) => {
-        const name = button.getAttribute('data-name');
-        const price = parseInt(button.getAttribute('data-price'));
-        const img = button.getAttribute('data-img');
-        
-        // Add item to cart
-        cart.push({ name, price, img });
-        total += price;
-        
-        // Update cart display
-        updateCart();
-        
-        // Show cart
-        shoppingCart.classList.add('active');
-        
-        e.preventDefault();
-    };
-});
-
-// Remove item from cart
-document.querySelector('.shopping-cart').addEventListener('click', (e) => {
-    if (e.target.classList.contains('remove-item') || e.target.parentElement.classList.contains('remove-item')) {
-        const itemElement = e.target.closest('.cart-item');
-        const itemIndex = Array.from(document.querySelectorAll('.cart-item')).indexOf(itemElement);
-        
-        // Update total
-        total -= cart[itemIndex].price;
-        
-        // Remove item from cart
-        cart.splice(itemIndex, 1);
-        
-        // Update cart display
-        updateCart();
-    }
-});
-
-// Update cart display
-function updateCart() {
-    // Clear current items
-    const currentItems = document.querySelectorAll('.cart-item');
-    currentItems.forEach(item => item.remove());
-    
-    // Add all items from cart
-    cart.forEach(item => {
-        const cartItem = document.createElement('div');
-        cartItem.className = 'cart-item';
-        cartItem.innerHTML = `
-            <img src="${item.img}" alt="${item.name}">
-            <div class="item-detail">
-                <h3>${item.name}</h3>
-                <p class="item-price">IDR ${item.price.toLocaleString('id-ID')}</p>
-            </div>
-            <i data-feather="trash-2" class="remove-item"></i>
-        `;
-        cartItemsContainer.insertBefore(cartItem, document.querySelector('.total'));
-    });
-    
-    // Update total
-    totalElement.textContent = `IDR ${total.toLocaleString('id-ID')}`;
-    
-    // Update feather icons
-    feather.replace();
-}
-
-// WhatsApp button functionality
+// --- WHATSAPP BUTTON ---
 document.querySelector('#whatsapp-button').onclick = (e) => {
+    e.preventDefault();
     const name = document.querySelector('#contact-name').value;
     const email = document.querySelector('#contact-email').value;
     const phone = document.querySelector('#contact-phone').value;
     const message = document.querySelector('#contact-message').value;
+
+    if (!name || !email || !phone || !message) {
+        alert('Mohon isi semua kolom formulir.');
+        return;
+    }
     
-    const text = `Halo Roti Juara,\n\nSaya ${name} ingin memesan:\n\n*Nama:* ${name}\n*Email:* ${email}\n*No HP:* ${phone}\n*Pesan:* ${message}\n\nTerima kasih.`;
+    const text = `Halo Roti Juara,\n\nSaya ingin bertanya atau memesan:\n\n*Nama:* ${name}\n*Email:* ${email}\n*No HP:* ${phone}\n*Pesan:* ${message}\n\nTerima kasih.`;
     
     const encodedText = encodeURIComponent(text);
-    window.open(`https://wa.me/6281389876383?text=${encodedText}`, '_blank');
-    
-    e.preventDefault();
+    // Ganti 62... dengan nomor WhatsApp tujuan Anda
+    window.open(`https://wa.me/6281234567890?text=${encodedText}`, '_blank');
 };
 
-// Close elements when clicking outside
+
+// --- KLIK DI LUAR ELEMEN UNTUK MENUTUP ---
 document.addEventListener('click', function(e) {
-    // Hamburger menu
     if (!document.querySelector('#hamburger-menu').contains(e.target) && !navbarNav.contains(e.target)) {
         navbarNav.classList.remove('active');
     }
     
-    // Search form
     if (!document.querySelector('#search-button').contains(e.target) && !searchForm.contains(e.target)) {
         searchForm.classList.remove('active');
     }
     
-    // Shopping cart
-    if (!document.querySelector('#shopping-cart-button').contains(e.target) && !shoppingCart.contains(e.target)) {
-        shoppingCart.classList.remove('active');
-    }
+    // Shopping cart tidak perlu logika ini karena tombolnya juga ada di dalam cart
+    // Menutup cart saat klik di luar bisa mengganggu jika user mau lihat produk lain
 });
 
-// Smooth scrolling for anchor links
+// Smooth scrolling untuk anchor links (opsional, bisa dihapus jika tidak suka)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-        if (this.getAttribute('href') !== '#') {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
             e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
+            document.querySelector(href).scrollIntoView({
                 behavior: 'smooth'
             });
         }
     });
 });
+
+// --- SHOPPING CART ---
+// let cart = [];
+// let total = 0;
+// const cartItemsContainer = document.querySelector('.shopping-cart .cart-item-container');
+// const totalElement = document.querySelector('.shopping-cart .total span');
+// const emptyCartMessage = document.querySelector('.empty-cart-message');
+
+// function addToCart(button) {
+//     const name = button.dataset.name;
+//     const price = parseInt(button.dataset.price);
+//     const img = button.dataset.img;
+
+//     // Cek apakah produk sudah ada di keranjang
+//     const existingItem = cart.find(item => item.name === name);
+
+//     if (existingItem) {
+//         // Jika sudah ada, cukup tambahkan kuantitas (opsional, untuk saat ini kita biarkan duplikat)
+//         // Untuk implementasi lebih lanjut, bisa ditambahkan properti quantity
+//         alert(`Produk ${name} sudah ada di keranjang.`);
+//     } else {
+//         cart.push({ name, price, img });
+//     }
+    
+//     updateCart();
+// }
+
+// // Fungsi untuk menghapus item dari keranjang
+// cartItemsContainer.addEventListener('click', (e) => {
+//     if (e.target.closest('.remove-item')) {
+//         const itemElement = e.target.closest('.cart-item');
+//         const itemName = itemElement.dataset.name;
+        
+//         // Cari index item yang akan dihapus
+//         const itemIndex = cart.findIndex(item => item.name === itemName);
+
+//         if (itemIndex > -1) {
+//             // Hapus item dari array cart
+//             cart.splice(itemIndex, 1);
+//             // Update tampilan keranjang
+//             updateCart();
+//         }
+//     }
+// });
+
+
+// function updateCart() {
+//     // Kosongkan kontainer
+//     cartItemsContainer.innerHTML = '';
+//     total = 0;
+
+//     if (cart.length === 0) {
+//         // Tampilkan pesan keranjang kosong jika tidak ada item
+//         cartItemsContainer.appendChild(emptyCartMessage);
+//         emptyCartMessage.style.display = 'block';
+//     } else {
+//         emptyCartMessage.style.display = 'none';
+//         cart.forEach(item => {
+//             const cartItem = document.createElement('div');
+//             cartItem.className = 'cart-item';
+//             // tambahkan data-name untuk memudahkan identifikasi saat menghapus
+//             cartItem.setAttribute('data-name', item.name); 
+//             cartItem.innerHTML = `
+//                 <img src="${item.img}" alt="${item.name}">
+//                 <div class="item-detail">
+//                     <h3>${item.name}</h3>
+//                     <p class="item-price">IDR ${item.price.toLocaleString('id-ID')}</p>
+//                 </div>
+//                 <i data-feather="trash-2" class="remove-item"></i>
+//             `;
+//             cartItemsContainer.appendChild(cartItem);
+//             total += item.price;
+//         });
+//     }
+
+//     // Update total harga
+//     totalElement.textContent = `IDR ${total.toLocaleString('id-ID')}`;
+    
+//     // Render ulang ikon feather
+//     feather.replace();
+// }
