@@ -393,6 +393,7 @@ body {
     flex-wrap: wrap;
     margin-top: 5rem;
     justify-content: center;
+    gap: 1.5cm;
 }
 
 .menu .row .menu-card {
@@ -402,7 +403,11 @@ body {
 
 .menu .row .menu-card img {
     border-radius: 50%;
-    width: 50%; /* Consider setting a max-width for consistency */
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
 }
 
 .menu .row .menu-card .menu-card-title {
@@ -422,6 +427,7 @@ body {
     text-align: center;
     border: 1px solid #666;
     padding: 2rem;
+    border-radius: 1.5%;
 }
 
 .products .product-icons {
@@ -452,8 +458,13 @@ body {
 }
 
 .products .product-image img {
-    height: 25rem;
-    object-fit: cover; /* Added for better image scaling */
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 5%;
 }
 
 .products .product-content h3 {
@@ -627,8 +638,10 @@ footer .credit a {
     flex-wrap: nowrap;
 }
 
-.modal-content img{
-    height: 17rem;
+.modal-content img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
     margin-right: 2rem;
     margin-bottom: 2rem;
     border-radius: 5%;
@@ -648,7 +661,14 @@ footer .credit a {
     color: #fff;
     margin-top: 1rem;
     padding: 1rem 1.6rem;
+    border-radius: 5px;
 
+}
+
+/* Full star color for product stars */
+.product-stars .star-full {
+    color: var(--primary) !important;
+    fill: var(--primary) !important;
 }
 
 /* modal animation */

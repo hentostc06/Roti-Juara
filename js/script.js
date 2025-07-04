@@ -5,7 +5,7 @@ document.querySelector('#hamburger-menu').onclick = (e) => {
     e.preventDefault();
 };
 
-// Toggle class active untuk search form
+// Toggle class active untuk search formz
 const searchForm = document.querySelector('.search-form');
 const searchBox = document.querySelector('#search-box');
 document.querySelector('#search-button').onclick = (e) => {

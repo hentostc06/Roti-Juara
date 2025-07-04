@@ -1,11 +1,11 @@
 document.addEventListener('alpine:init', () => {
     Alpine.data('products', () => ({
         items: [
-            { id: 1, name: 'Brownies Lumer Premium', price: 30000, img: '1.jpg', oldPrice: 55000, description: 'Brownies premium dengan coklat belgia asli yang lumer di mulut, tekstur lembut dan rasa yang kaya. Dibuat dengan bahan-bahan pilihan tanpa pengawet.' },
-            { id: 2, name: 'Bolu Pandan Spesial', price: 32000, img: '2.jpg', oldPrice: 58000, description: 'Bolu pandan alami dengan aroma wangi yang khas dan warna hijau alami dari daun pandan asli. Tekstur lembut dan moist.' },
-            { id: 3, name: 'Cup Cake Ceria', price: 25000, img: '3.jpg', oldPrice: 45000, description: 'Cup cake lembut dengan frosting aneka rasa yang cocok untuk segala acara. Tampilan menarik dan rasa yang lezat.' },
-            { id: 4, name: 'Croisant Klasik', price: 28000, img: '4.jpg', oldPrice: 50000, description: 'Croisant dengan lapisan yang renyah di luar namun lembut di dalam. Dibuat dengan mentega premium untuk rasa yang autentik.' },
-            { id: 5, name: 'Kue Sus Vanila', price: 22000, img: '5.jpg', oldPrice: 40000, description: 'Kue sus klasik dengan isian vla vanila yang melimpah dan tidak terlalu manis. Cocok sebagai teman minum teh.' },
+            { id: 1, name: 'Brownies Lumer Premium', price: 30000, img: '1.jpg', description: 'Brownies premium dengan coklat belgia asli yang lumer di mulut, tekstur lembut dan rasa yang kaya. Dibuat dengan bahan-bahan pilihan tanpa pengawet.' },
+            { id: 2, name: 'Bolu Pandan Spesial', price: 32000, img: '2.jpg', description: 'Bolu pandan alami dengan aroma wangi yang khas dan warna hijau alami dari daun pandan asli. Tekstur lembut dan moist.' },
+            { id: 3, name: 'Cup Cake Ceria', price: 25000, img: '3.jpg', description: 'Cup cake lembut dengan frosting aneka rasa yang cocok untuk segala acara. Tampilan menarik dan rasa yang lezat.' },
+            { id: 4, name: 'Croisant Klasik', price: 28000, img: '4.jpg', description: 'Croisant dengan lapisan yang renyah di luar namun lembut di dalam. Dibuat dengan mentega premium untuk rasa yang autentik.' },
+            { id: 5, name: 'Kue Sus Vanila', price: 22000, img: '5.jpg', description: 'Kue sus klasik dengan isian vla vanila yang melimpah dan tidak terlalu manis. Cocok sebagai teman minum teh.' },
         ],
     }));
 
